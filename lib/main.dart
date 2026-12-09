@@ -1,8 +1,10 @@
 import 'package:bug_box/core/di/injection.dart';
+import 'package:bug_box/core/theme/app_theme.dart';
 import 'package:bug_box/featues/auth/presentation/bloc/auth_bloc.dart';
 import 'package:bug_box/featues/auth/presentation/bloc/auth_event.dart';
 import 'package:bug_box/featues/auth/presentation/bloc/auth_state.dart';
 import 'package:bug_box/featues/auth/presentation/login_screen.dart';
+import 'package:bug_box/featues/export/presentation/bloc/export_bloc.dart';
 import 'package:bug_box/featues/feedback/presentation/bloc/feedback_bloc.dart';
 import 'package:bug_box/featues/feedback/presentation/user_detail_screen.dart';
 import 'package:bug_box/firebase_options.dart';
@@ -29,9 +31,11 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => sl<AuthBloc>()..add(AuthStarted())),
         BlocProvider(create: (_) => sl<FeedbackBloc>()),
+        BlocProvider(create: (_) => sl<ExportBloc>()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
         home: BlocBuilder<AuthBloc, AuthState>(
           builder: (context, state) => state is Authenticated
               ? const UserDetailsScreen()

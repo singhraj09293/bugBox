@@ -1,4 +1,5 @@
 import 'package:bug_box/featues/feedback/data/feedback_device_info.dart';
+import 'package:bug_box/featues/feedback/data/media_storage_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../auth/domain/auth_repository.dart';
 import '../../domain/feedback_entry.dart';
@@ -10,8 +11,9 @@ class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
   final FeedbackRepository _repo;
   final AuthRepository _auth;
   final DeviceInfoService _device;
+  final MediaStorageService _storage;
 
-  FeedbackBloc(this._repo, this._auth, this._device)
+  FeedbackBloc(this._repo, this._auth, this._device, this._storage)
     : super(const FeedbackState()) {
     on<DetailsSubmitted>(
       (e, emit) => emit(
@@ -24,16 +26,17 @@ class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
           emit(state.copyWith(issue: e.issue, description: e.description)),
     );
 
-    on<MediaAdded>(
-      (e, emit) => emit(
+    on<MediaAdded>((e, emit) async {
+      final savedPath = await _storage.saveCopy(e.uri); // permanent copy
+      emit(
         state.copyWith(
           media: [
             ...state.media,
-            MediaItem(uri: e.uri, type: e.type),
+            MediaItem(uri: savedPath, type: e.type),
           ],
         ),
-      ),
-    );
+      );
+    });
 
     on<MediaRemoved>((e, emit) {
       final list = [...state.media]..removeAt(e.index);

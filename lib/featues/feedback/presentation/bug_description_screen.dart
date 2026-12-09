@@ -1,4 +1,5 @@
 import 'package:bug_box/core/utilities/validator.dart';
+import 'package:bug_box/featues/feedback/presentation/media_collection_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'bloc/feedback_bloc.dart';
@@ -29,6 +30,10 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
         issue: _issue.text.trim(),
         description: _description.text.trim(),
       ),
+    );
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const MediaCollectionScreen()),
     );
   }
 
